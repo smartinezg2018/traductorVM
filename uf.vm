@@ -1,0 +1,62 @@
+// Main.computeSum: Calcula la suma de i^2 + 1 desde i=0 hasta n
+// Argumento: n (índice superior del segmento argument)
+// Retorna: la suma total
+function Main.computeSum 2
+    // local 0 = suma acumulada
+    // local 1 = contador i
+    push constant 0
+    pop local 0        // suma = 0
+    push constant 0
+    pop local 1        // i = 0
+
+label LOOP
+    // Verificar si i > n
+    push local 1
+    push argument 0
+    gt
+    if-goto END
+    
+    // Calcular i^2 llamando a Main.square
+    push local 1
+    call Main.square 1
+    
+    // Sumar 1 llamando a Main.addOne
+    call Main.addOne 1
+    
+    // Agregar el resultado a la suma
+    push local 0
+    add
+    pop local 0
+    
+    // Incrementar i
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    
+    goto LOOP
+
+label END
+    // Retornar la suma
+    push local 0
+    return
+
+
+// Main.square: Calcula el cuadrado de su argumento
+// Argumento: x
+// Retorna: x * x
+function Main.square 0
+    push argument 0
+    push argument 0
+    call Math.multiply 2
+    return
+
+
+// Main.addOne: Suma 1 a su argumento
+// Argumento: x
+// Retorna: x + 1
+function Main.addOne 0
+    push argument 0
+    push constant 1
+    add
+    return
