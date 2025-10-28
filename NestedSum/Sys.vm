@@ -1,0 +1,9 @@
+// Sys.init: Función de inicialización
+// Inicializa el programa con un valor constante para n y llama a Main.computeSum
+function Sys.init 0
+    push constant 5    // n = 5 (puedes cambiar este valor)
+    call Main.computeSum 1
+    pop temp 0         // Guardar resultado temporalmente si lo necesitas
+    
+label INFINITE_LOOP
+    goto INFINITE_LOOP // Loop infinito al final
